@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Douceurs &amp; Dégué — Crêpes, Yaourt, Dégué à Abidjan</title>
+  <meta name="description" content="Crêpes chocolat et nature, yaourt, dégué. Commande à l'unité, lots de 10+ et packs événements. Livraison Abidjan." />
+  <style>
+    :root {
+      --rose: #e63980;
+      --brun: #2b1b17;
+      --creme: #f5f5f5;
+      --carte: #ffffff;
+      --jumia-orange: #f68b1e;
+      --jumia-vert: #3b9e4b;
+      --texte-gris: #75757a;
+      --radius: 12px;
+      --ombre: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--creme);
+      color: var(--brun);
+      line-height: 1.55;
+      padding-bottom: 100px;
+    }
+
+    header {
+      background: var(--carte);
+      padding: 1rem 1.2rem;
+      text-align: center;
+      border-bottom: 2px solid var(--jumia-orange);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    header h1 { font-size: 1.5rem; color: var(--jumia-orange); font-weight: 800; letter-spacing: 0.5px; }
+    header p { font-size: 0.85rem; color: var(--texte-gris); margin-top: 0.2rem; }
+
+    .slider-container {
+      max-width: 920px;
+      margin: 1rem auto;
+      padding: 0 1rem;
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--ombre);
+    }
+    .slider-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      height: 180px;
+    }
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      background: #333;
+    }
+    .slide img {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      filter: brightness(0.65);
+    }
+    .slide-contenu { position: relative; z-index: 2; }
+    .slide-contenu h2 { font-size: 1.4rem; font-weight: bold; margin-bottom: 0.3rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+    .slide-contenu p { font-size: 0.95rem; font-weight: 600; background: var(--rose); display: inline-block; padding: 0.2rem 0.8rem; border-radius: 20px; }
+    
+    .slider-dots { position: absolute; bottom: 10px; width: 100%; text-align: center; z-index: 3; }
+    .dot { display: inline-block; width: 8px; height: 8px; background: rgba(255,255,255,0.5); border-radius: 50%; margin: 0 4px; cursor: pointer; transition: 0.3s; }
+    .dot.active { background: #fff; transform: scale(1.3); }
+
+    section { max-width: 920px; margin: 2rem auto; padding: 0 1rem; }
+    .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1rem; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.5rem; }
+    .section-header h2 { font-size: 1.2rem; font-weight: 700; color: var(--brun); }
+    .section-header .voir-plus { font-size: 0.85rem; color: var(--jumia-vert); font-weight: 600; text-decoration: none; }
+
+    .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+    .carte { background: var(--carte); border-radius: var(--radius); box-shadow: var(--ombre); display: flex; flex-direction: column; overflow: hidden; position: relative; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .carte:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
+    
+    .carte-img { width: 100%; height: 140px; background: #f9f9f9; position: relative; }
+    .carte-img img { width: 100%; height: 100%; object-fit: cover; }
+    
+    .btn-plus {
+      position: absolute; bottom: 8px; right: 8px; width: 34px; height: 34px;
+      background: var(--carte); color: var(--brun); border: 1px solid #eee; border-radius: 50%;
+      font-size: 1.3rem; font-weight: bold; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 2; transition: all 0.2s;
+    }
+    .btn-plus:hover { background: var(--jumia-orange); color: #fff; border-color: var(--jumia-orange); transform: scale(1.1); }
+
+    .carte-infos { padding: 0.8rem; display: flex; flex-direction: column; flex: 1; }
+    .carte-titre { font-size: 0.85rem; color: var(--texte-gris); margin-bottom: 0.3rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .carte-prix-actuel { font-size: 1.15rem; font-weight: 700; color: var(--brun); }
+    .carte-prix-barre { font-size: 0.8rem; color: var(--texte-gris); text-decoration: line-through; margin-top: -2px; display: flex; align-items: center; gap: 0.4rem; }
+    .badge-promo { background: var(--jumia-vert); color: #fff; font-size: 0.7rem; padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 600; }
+
+    /* --- CORRECTION DES INFOS DE LIVRAISON --- */
+    .info-box { background: #fff; padding: 1.2rem; border-radius: var(--radius); box-shadow: var(--ombre); margin-bottom: 1.5rem; }
+    .info-box h3 { font-size: 1rem; margin-bottom: 0.8rem; color: var(--jumia-orange); }
+    .info-box ul { list-style-type: none; padding-left: 0; }
+    .info-box li { 
+      font-size: 0.85rem; 
+      color: var(--texte-gris); 
+      margin-bottom: 0.8rem; 
+      line-height: 1.4; 
+      display: block; /* Remplace le flex qui cassait le texte */
+    }
+
+    .panier-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--brun); color: #fff;
+      padding: 0.8rem 1.2rem; display: flex; justify-content: space-between; align-items: center;
+      gap: 0.6rem; box-shadow: 0 -6px 24px rgba(0,0,0,0.2); z-index: 100;
+    }
+    .panier-bar .info { font-size: 0.8rem; line-height: 1.3; }
+    .panier-bar .info strong { font-size: 1rem; color: var(--jumia-orange); }
+    .panier-bar .eco { color: #a7f3d0; font-weight: 600; font-size: 0.75rem; margin-top: 2px; }
+    .panier-bar button { 
+      background: var(--jumia-orange); color: #fff; border: none; padding: 0.7rem 1.2rem; 
+      border-radius: 8px; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .panier-bar button:hover { opacity: 0.9; }
+
+    @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+    .pop { animation: pop 0.3s ease; }
+
+    footer { text-align: center; padding: 1rem 1rem 2rem; font-size: 0.8rem; color: var(--texte-gris); }
+
+    @media (max-width: 560px) {
+      .grille { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+      .carte-img { height: 130px; }
+      .carte-prix-actuel { font-size: 1rem; }
+      .slider-track { height: 150px; }
+      .slide-contenu h2 { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Douceurs &amp; Dégué</h1>
+    <p>Crêpes · Yaourt · Dégué · Livraison Abidjan</p>
+  </header>
+
+  <div class="slider-container">
+    <div class="slider-track" id="sliderTrack">
+      <div class="slide">
+        <img src="img/banniere-crepe.jpeg" onerror="this.src='https://images.unsplash.com/photo-1519676867240-f03562e64548?w=1000&q=80'">
+        <div class="slide-contenu"><h2>Crêpes Maison</h2><p>Dès 100 FCFA</p></div>
+      </div>
+      <div class="slide">
+        <img src="img/banniere-yaourt.jpeg" onerror="this.src='https://images.unsplash.com/photo-1488477181946-6428a0291777?w=1000&q=80'">
+        <div class="slide-contenu"><h2>Yaourt Frais</h2><p>100% Naturel</p></div>
+      </div>
+      <div class="slide">
+        <img src="img/banniere-fete.jpeg" onerror="this.src='https://images.unsplash.com/photo-1530103862676-de8892bf309c?w=1000&q=80'">
+        <div class="slide-contenu"><h2>Packs Événements</h2><p>Livraison Offerte</p></div>
+      </div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+  </div>
+
+  <section>
+    <div class="section-header"><h2>À l'unité</h2></div>
+    <div class="grille" id="grille-produits"></div>
+  </section>
+
+  <section>
+    <div class="section-header"><h2>Lots (10 pièces et +)</h2><a href="#" class="voir-plus">Prix dégressifs</a></div>
+    <div class="grille" id="grille-lots"></div>
+  </section>
+
+  <section>
+    <div class="section-header"><h2>Packs Événements</h2></div>
+    <div class="grille" id="grille-packs"></div>
+  </section>
+
+  <section>
+    <div class="info-box">
+      <h3>Informations de livraison</h3>
+      <ul>
+        <li>🛍️ <strong>À l'unité</strong> : Retrait sur place ou livraison (1 000 F).</li>
+        <li>📦 <strong>Lots</strong> : Livraison offerte à Cocody, Plateau, Marcory.</li>
+        <li>🎉 <strong>Packs</strong> : Livraison offerte partout à Abidjan.</li>
+        <li>📱 <strong>Paiement</strong> : Wave / Orange Money / MTN MoMo au 07 87 92 87 63.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>© <span id="annee"></span> Douceurs &amp; Dégué</footer>
+
+  <div class="panier-bar" id="panierBar">
+    <div class="info">
+      Panier : <strong><span id="nb-articles">0</span></strong> article(s)<br />
+      Total : <strong><span id="total">0</span> FCFA</strong>
+      <div class="eco" id="eco"></div>
+    </div>
+    <button onclick="commander()">Commander WhatsApp</button>
+  </div>
+
+  <script>
+    const WHATSAPP = "2250787928763";
+
+    // --- IMAGES LOCALES ---
+    const IMG_CREPE_CHOCO = "img/crepe-chocolat.jpeg";
+    const IMG_CREPE_NATURE = "img/crepe-nature.jpeg";
+    const IMG_YAOURT = "img/yaourt.jpeg";
+    const IMG_DEGUE = "img/degue.jpeg";
+    
+    // --- IMAGES POUR LES PACKS ---
+    const IMG_PACK_ANNIV = "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=500&q=80";
+    const IMG_PACK_MARIAGE = "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?w=500&q=80";
+    const IMG_PACK_BUREAU = "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80";
+
+    // --- IMAGES DIFFÉRENTES POUR LES LOTS (Plus "abondant") ---
+const IMG_LOT_CHOCO = "img/lot-choco.jpeg";
+    const IMG_LOT_NATURE = "https://images.unsplash.com/photo-1519676867240-f03562e64548?w=500&q=80";
+    const IMG_LOT_YAOURT = "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&q=80";
+    const IMG_LOT_DEGUE = "https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=500&q=80";
+
+    const produits = [
+      { id: "u1", nom: "Crêpe Chocolat", prix: 200, ancienPrix: 250, img: IMG_CREPE_CHOCO },
+      { id: "u2", nom: "Crêpe Nature",   prix: 100, ancienPrix: 150, img: IMG_CREPE_NATURE },
+      { id: "u3", nom: "Yaourt Frais",   prix: 200, ancienPrix: 250, img: IMG_YAOURT },
+      { id: "u4", nom: "Dégué",          prix: 200, ancienPrix: 250, img: IMG_DEGUE },
+    ];
+
+    const lots = [
+      { id: "l1", nom: "Lot 10 Crêpes Choco", prix: 1800, ancienPrix: 2000, ref: "u1", qte: 10, img: IMG_LOT_CHOCO },
+      { id: "l2", nom: "Lot 10 Crêpes Nature", prix: 900, ancienPrix: 1000, ref: "u2", qte: 10, img: IMG_LOT_NATURE },
+      { id: "l3", nom: "Lot 10 Yaourts", prix: 1800, ancienPrix: 2000, ref: "u3", qte: 10, img: IMG_LOT_YAOURT },
+      { id: "l4", nom: "Lot 10 Dégués", prix: 1800, ancienPrix: 2000, ref: "u4", qte: 10, img: IMG_LOT_DEGUE },
+    ];
+
+    const packs = [
+      { id: "p1", nom: "Pack Anniversaire", prix: 6000, ancienPrix: 8000, img: IMG_PACK_ANNIV },
+      { id: "p2", nom: "Pack Mariage / Baptême", prix: 15000, ancienPrix: 20000, img: IMG_PACK_MARIAGE },
+      { id: "p3", nom: "Pack Bureau", prix: 9000, ancienPrix: 12000, img: IMG_PACK_BUREAU },
+    ];
+
+    const panier = {};
+
+    function genererCarte(item) {
+      const reduction = Math.round(((item.ancienPrix - item.prix) / item.ancienPrix) * 100);
+      return `
+        <div class="carte">
+          <div class="carte-img">
+            <img src="${item.img}" alt="${item.nom}" onerror="this.src='https://via.placeholder.com/150?text=Image'">
+            <button class="btn-plus" onclick="ajouter('${item.id}')">+</button>
+          </div>
+          <div class="carte-infos">
+            <div class="carte-titre">${item.nom}</div>
+            <div class="carte-prix-actuel">${item.prix.toLocaleString("fr-FR")} FCFA</div>
+            <div class="carte-prix-barre">
+              ${item.ancienPrix.toLocaleString("fr-FR")} FCFA
+              <span class="badge-promo">-${reduction}%</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function afficherTout() {
+      document.getElementById("grille-produits").innerHTML = produits.map(p => genererCarte(p)).join("");
+      document.getElementById("grille-lots").innerHTML = lots.map(l => genererCarte(l)).join("");
+      document.getElementById("grille-packs").innerHTML = packs.map(p => genererCarte(p)).join("");
+    }
+
+    function ajouter(id) {
+      panier[id] = (panier[id] || 0) + 1;
+      majPanier();
+      const bar = document.getElementById("panierBar");
+      bar.classList.add("pop");
+      setTimeout(() => bar.classList.remove("pop"), 300);
+    }
+
+    function calculerPanier() {
+      let total = 0; let nb = 0; let eco = 0;
+      
+      produits.forEach(p => {
+        const q = panier[p.id] || 0;
+        if (q === 0) return;
+        const lot = lots.find(l => l.ref === p.id);
+        
+        if (lot && q >= lot.qte) {
+          const nbLots = Math.floor(q / lot.qte);
+          const reste = q % lot.qte;
+          const prixLot = nbLots * lot.prix + reste * p.prix;
+          total += prixLot;
+          eco += (q * p.prix) - prixLot;
+        } else {
+          total += q * p.prix;
+        }
+        nb += q;
+      });
+
+      lots.forEach(l => { 
+        const q = panier[l.id] || 0; 
+        if (q > 0) { total += q * l.prix; nb += q * l.qte; } 
+      });
+
+      packs.forEach(p => { 
+        const q = panier[p.id] || 0; 
+        if (q > 0) { total += q * p.prix; nb += q; } 
+      });
+
+      return { total, nb, eco };
+    }
+
+    function majPanier() {
+      const { total, nb, eco } = calculerPanier();
+      document.getElementById("nb-articles").textContent = nb;
+      document.getElementById("total").textContent = total.toLocaleString("fr-FR");
+      
+      const ecoEl = document.getElementById("eco");
+      if (eco > 0) {
+        ecoEl.textContent = `🎉 Économie : ${eco.toLocaleString("fr-FR")} FCFA`;
+        ecoEl.style.display = "block";
+      } else {
+        ecoEl.style.display = "none";
+      }
+    }
+
+    function commander() {
+      const lignes = [];
+      
+      produits.forEach(p => {
+        const q = panier[p.id] || 0;
+        if (q === 0) return;
+        const lot = lots.find(l => l.ref === p.id);
+        
+        if (lot && q >= lot.qte) {
+          const nbLots = Math.floor(q / lot.qte);
+          const reste = q % lot.qte;
+          const prixLot = nbLots * lot.prix + reste * p.prix;
+          lignes.push(`• ${q} x ${p.nom} — ${prixLot.toLocaleString("fr-FR")} FCFA (Prix lot)`);
+        } else {
+          lignes.push(`• ${q} x ${p.nom} — ${(q * p.prix).toLocaleString("fr-FR")} FCFA`);
+        }
+      });
+
+      lots.forEach(l => { 
+        const q = panier[l.id] || 0; 
+        if (q > 0) lignes.push(`• ${q} x ${l.nom} — ${(q * l.prix).toLocaleString("fr-FR")} FCFA`); 
+      });
+      
+      packs.forEach(p => { 
+        const q = panier[p.id] || 0; 
+        if (q > 0) lignes.push(`• ${q} x ${p.nom} — ${(q * p.prix).toLocaleString("fr-FR")} FCFA`); 
+      });
+
+      if (lignes.length === 0) { 
+        alert("Ajoutez au moins un article avant de commander !"); 
+        return; 
+      }
+
+      const { total, eco } = calculerPanier();
+      let msg = "Bonjour Douceurs & Dégué 👋\nJe souhaite commander :\n\n" + lignes.join("\n") + `\n\nTotal : ${total.toLocaleString("fr-FR")} FCFA`;
+      if (eco > 0) msg += `\nÉconomie réalisée : ${eco.toLocaleString("fr-FR")} FCFA`;
+      msg += "\n\nMon nom : \nMon quartier : \nHeure souhaitée : ";
+
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('sliderDots');
+    const track = document.getElementById('sliderTrack');
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.onclick = () => goToSlide(i);
+      dotsContainer.appendChild(dot);
+    });
+    const dots = document.querySelectorAll('.dot');
+
+    function goToSlide(index) {
+      currentSlide = index;
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      goToSlide(currentSlide);
+    }
+    setInterval(nextSlide, 3500);
+
+    document.getElementById("annee").textContent = new Date().getFullYear();
+    afficherTout();
+    majPanier();
+  </script>
+</body>
+</html>
